@@ -112,6 +112,18 @@ importers:
       '@slack/web-api':
         specifier: ^7.15.0
         version: 7.15.0
+      '@twurple/api':
+        specifier: ^8.1.3
+        version: 8.1.3(@twurple/auth@8.1.3)
+      '@twurple/auth':
+        specifier: ^8.1.3
+        version: 8.1.3
+      '@twurple/chat':
+        specifier: ^8.1.3
+        version: 8.1.3(@twurple/auth@8.1.3)
+      '@whiskeysockets/baileys':
+        specifier: ^7.0.0-rc.9
+        version: 7.0.0-rc.9(audio-decode@2.2.3)(jimp@1.6.1)(sharp@0.34.5)
       ajv:
         specifier: ^8.18.0
         version: 8.18.0
@@ -139,6 +151,9 @@ importers:
       express:
         specifier: ^5.2.1
         version: 5.2.1
+      fake-indexeddb:
+        specifier: ^6.2.5
+        version: 6.2.5
       file-type:
         specifier: 22.0.1
         version: 22.0.1
@@ -187,6 +202,9 @@ importers:
       mpg123-decoder:
         specifier: ^1.0.3
         version: 1.0.3
+      music-metadata:
+        specifier: ^11.12.3
+        version: 11.12.3
       node-edge-tts:
         specifier: ^1.2.10
         version: 1.2.10
@@ -247,6 +265,9 @@ importers:
       yaml:
         specifier: ^2.8.3
         version: 2.8.3
+      zca-js:
+        specifier: ^2.1.2
+        version: 2.1.2
       zod:
         specifier: ^4.3.6
         version: 4.3.6
