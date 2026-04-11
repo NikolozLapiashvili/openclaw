@@ -4,7 +4,10 @@ packages:
   - packages/*
   - extensions/*
 
-minimumReleaseAge: 2880
+ignoredBuiltDependencies:
+  - koffi
+
+minimumReleaseAge: 0
 
 minimumReleaseAgeExclude:
   - "acpx"
@@ -40,6 +43,3 @@ onlyBuiltDependencies:
   - node-llama-cpp
   - protobufjs
   - sharp
-
-ignoredBuiltDependencies:
-  - koffi

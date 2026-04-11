@@ -165,15 +165,22 @@ export default defineSingleProviderPluginEntry({
     },
     applyNativeStreamingUsageCompat: ({ providerConfig }) =>
       applyQwenNativeStreamingUsageCompat(providerConfig),
+
     normalizeConfig: ({ providerConfig }) => {
       if (!isQwenCodingPlanBaseUrl(providerConfig.baseUrl)) {
         return undefined;
       }
-      const models = providerConfig.models?.filter((model) => model.id !== QWEN_36_PLUS_MODEL_ID);
+
+      const models = providerConfig.models?.filter((model) => {
+        if (model.id !== QWEN_36_PLUS_MODEL_ID) return true;
+        return providerConfig.enableQwen36Plus === true;
+      });
+
       return models && models.length !== providerConfig.models?.length
         ? { ...providerConfig, models }
         : undefined;
     },
+
     suppressBuiltInModel: (ctx) => {
       const provider = normalizeProviderId(ctx.provider);
       if (
@@ -190,6 +197,7 @@ export default defineSingleProviderPluginEntry({
       };
     },
   },
+
   register(api) {
     api.registerMediaUnderstandingProvider(buildQwenMediaUnderstandingProvider());
     api.registerVideoGenerationProvider(buildQwenVideoGenerationProvider());
